@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Temple Runner - AAA WebGL Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        body { margin: 0; overflow: hidden; background: #030712; font-family: 'Orbitron', sans-serif; user-select: none; }
+        .glow-text { text-shadow: 0 0 25px rgba(56, 189, 248, 0.9); }
+        .arcade-box { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 2px solid rgba(59, 130, 246, 0.5); box-shadow: 0 0 35px rgba(59, 130, 246, 0.25); }
+    </style>
+</head>
+<body>
+
+    <div id="ui-layer" class="absolute inset-0 pointer-events-none flex flex-col justify-between p-6">
+        <div class="flex justify-between items-center max-w-6xl mx-auto w-full">
+            <div class="arcade-box px-6 py-3 rounded-2xl flex items-center space-x-4">
+                <div class="w-4 h-4 rounded-full bg-cyan-400 animate-ping"></div>
+                <div>
+                    <p class="text-xs text-slate-400">ENGINE</p>
+                    <h2 class="text-sm font-bold text-cyan-400 glow-text">3D HUMANOID RIG + PHYSICS</h2>
+                </div>
+            </div>
+            <div class="arcade-box px-8 py-3 rounded-2xl flex items-center space-x-8">
+                <div>
+                    <p class="text-xs text-slate-400">SCORE</p>
+                    <h2 id="score-val" class="text-2xl font-black text-white">0</h2>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">RELICS</p>
+                    <h2 id="coins-val" class="text-2xl font-black text-yellow-400">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-screen" class="absolute inset-0 flex items-center justify-center bg-slate-950/85 backdrop-blur-md pointer-events-auto">
+            <div class="arcade-box p-10 rounded-3xl text-center max-w-md w-full mx-4">
+                <h1 class="text-3xl font-black text-cyan-400 glow-text mb-4">CYBER RELIC RUN</h1>
+                <p class="text-sm text-slate-300 mb-8 leading-relaxed">Use <strong class="text-cyan-400">A / D</strong> or <strong class="text-cyan-400">LEFT / RIGHT</strong> to switch lanes. Press <strong class="text-cyan-400">SPACEBAR</strong> to jump!</p>
+                <button id="start-btn" class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-black py-4 rounded-2xl text-lg shadow-lg transform hover:scale-105 transition-all cursor-pointer">
+                    🚀 LAUNCH GAME
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center text-xs text-slate-500 pb-2">
+            Crafted by <strong class="text-slate-400">SHAIKH SHAHBAZ</strong> (Inspired by Dr. Mariya Anjum)
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
